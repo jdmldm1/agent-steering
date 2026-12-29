@@ -35,8 +35,11 @@ Use the project's configured tools first; the lists below are defaults, not a re
 | Secrets | `gitleaks git` for history, `gitleaks dir .` for uncommitted files |
 | Static security analysis | `semgrep scan --config p/default --metrics=off --error` |
 | Dependency vulnerabilities | `trivy fs --scanners vuln .` or `osv-scanner`, plus the language's own audit tool |
+| Code quality and coverage | SonarQube, when the project has it configured or a server is available |
 | Infrastructure misconfiguration | `trivy config .` |
 | GitHub Actions | `actionlint` and `zizmor` |
+
+For SonarQube, generate the coverage report first, then run `sonar-scanner -Dsonar.qualitygate.wait=true` (use SonarScanner for .NET, Gradle or Maven on those projects). The quality gate must pass. Read the token from `SONAR_TOKEN`, and ask before sending private code to SonarQube Cloud. It complements the language linters and does not replace them.
 
 ## Containers
 
@@ -49,7 +52,7 @@ Use the project's configured tools first; the lists below are defaults, not a re
 
 ### Go
 - Wrap errors with `%w`, pass `context.Context` first, and give every goroutine a way to stop. Set timeouts on HTTP clients and servers.
-- Check: `gofmt`, `go vet ./...`, `golangci-lint run` (with `staticcheck` and `gosec`), `govulncheck ./...`.
+- Check: `gofmt`, `go vet ./...`, `golangci-lint run` (v2, configured in `.golangci.yml`; keep the default linters and enable `gosec`), `govulncheck ./...`.
 - Test: table-driven tests with `go test -race ./...`.
 - Update: `go get -u ./... && go mod tidy`.
 
