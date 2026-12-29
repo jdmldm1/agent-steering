@@ -1,6 +1,6 @@
 # agent-steering
 
-Shared coding standards for Claude Code, Codex, Kiro and Antigravity. Edit `steering.md`, then install it into your user profile.
+Agent steering standards (Claude Code, Codex, Kiro and Antigravity) to avoid AI slop. One guidance file `steering.md` gets installed for all agents.
 
 ```powershell
 .\install.ps1
