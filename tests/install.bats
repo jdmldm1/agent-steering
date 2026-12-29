@@ -13,6 +13,7 @@ setup() {
   cmp "$repo/steering.md" "$HOME/.claude/CLAUDE.md"
   cmp "$repo/steering.md" "$HOME/.codex/AGENTS.md"
   cmp "$repo/steering.md" "$HOME/.kiro/steering/agent-steering.md"
+  cmp "$repo/steering.md" "$HOME/.gemini/config/AGENTS.md"
 }
 
 @test "installs only the selected tool" {
@@ -21,6 +22,7 @@ setup() {
   [ -f "$HOME/.codex/AGENTS.md" ]
   [ ! -e "$HOME/.claude" ]
   [ ! -e "$HOME/.kiro" ]
+  [ ! -e "$HOME/.gemini" ]
 }
 
 @test "backs up different content once" {

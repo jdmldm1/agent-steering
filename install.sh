@@ -8,8 +8,9 @@ destination_for() {
     claude) echo "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/CLAUDE.md" ;;
     codex) echo "${CODEX_HOME:-$HOME/.codex}/AGENTS.md" ;;
     kiro) echo "$HOME/.kiro/steering/agent-steering.md" ;;
+    antigravity) echo "$HOME/.gemini/config/AGENTS.md" ;;
     *)
-      echo "Usage: $0 [claude] [codex] [kiro]" >&2
+      echo "Usage: $0 [claude] [codex] [kiro] [antigravity]" >&2
       return 2
       ;;
   esac
@@ -32,7 +33,7 @@ install_steering() {
   echo "$1: installed $destination"
 }
 
-[ $# -gt 0 ] || set -- claude codex kiro
+[ $# -gt 0 ] || set -- claude codex kiro antigravity
 
 for tool in "$@"; do
   destination_for "$tool" >/dev/null

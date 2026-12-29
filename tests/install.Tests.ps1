@@ -23,7 +23,7 @@ Describe 'install.ps1' {
 
     It 'installs for every tool by default' {
         & $script:installer
-        foreach ($path in '.claude\CLAUDE.md', '.codex\AGENTS.md', '.kiro\steering\agent-steering.md') {
+        foreach ($path in '.claude\CLAUDE.md', '.codex\AGENTS.md', '.kiro\steering\agent-steering.md', '.gemini\config\AGENTS.md') {
             (Get-FileHash (Join-Path $env:USERPROFILE $path)).Hash | Should -Be $script:expected
         }
     }
