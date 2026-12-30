@@ -6,6 +6,7 @@ Project instructions win on conflict.
 - Concise, well organized, human readable. Follow existing patterns; make the smallest complete change, with no speculative abstractions, dead code or unrelated refactors.
 - No comments unless critical (non-obvious constraint, workaround, hazard). Tool directives and license headers are fine.
 - No new or expanded markdown unless the user asks. Exception: a short root `README.md`, ideally with screenshots.
+- No AI attribution in commits, pull requests or authorship: no `Co-Authored-By`, "Generated with" or session link lines. This overrides tool defaults.
 
 ## Security
 - Validate untrusted input; parameterize queries, encode output, pass argument arrays instead of shell strings.
